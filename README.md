@@ -27,16 +27,17 @@ Swagger UI: http://localhost:8080/swagger-ui.html
 - h2 (H2 Database (SQL) - Provides a fast in-memory database that supports JDBC API and R2DBC access, with a small (2mb) footprint. Supports embedded and server modes as well as a browser based console application)  
 - postgresql
 - springdoc-openapi-starter-webmvc-ui
+- lombok
 
 ## Настройка конфигураций (application.properties)
 ```
 server.port=8080
 spring.application.name=recommendation-service
 ```
-### Подключение БД системы H2 для хранения статических правил рекомендаций
+### Подключение БД системы H2 для работы с клиентской базой
 ```
-application.recommendations-db.url=jdbc:h2:file:./transaction
-application.recommendations-db.driver-class-name=org.h2.Driver
+spring.datasource.driver-class-name=org.h2.Driver
+spring.datasource.url=jdbc:h2:file:./transaction;DB_CLOSE_ON_EXIT=FALSE;AUTO_RECONNECT=TRUE
 ```
 ### Подключение БД системы PostgreSQL для хранения динамических правил рекомендаций
 ```
